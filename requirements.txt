@@ -1,0 +1,6 @@
+# Versions of the run deposited with the article (Python 3.13.18).
+# The published numbers were also reproduced with numpy 2.1.3. numpy.random.default_rng
+# does not guarantee the same stream across NumPy versions, so other versions may differ.
+numpy==2.4.6
+scipy==1.16.3
+matplotlib==3.10.0
