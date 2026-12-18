@@ -2,7 +2,7 @@
 
 \begin{table}[t]
 \centering
-\caption{Loss with respect to the perfect selector, as a percentage of $V^{*}$, by error rate and instance family. Rates are percentages. Dec.\ is the mean number of decisions per construction and Err.\% the percentage of oracle-path decisions at which at least one heuristic is suboptimal, averaged as a per-instance quotient; $r$ is defined over the decisions of the realized trajectory at which an error is possible. $N$ is the number of errors committed along the trajectories realized at $r{=}10$ and $L/N$ the loss per error, as defined in Section~\ref{sec:ErrorModel}; $L/N$ is taken as a quotient of aggregates, so that the product of the two columns reproduces the loss within each row up to rounding. Worst is the loss of the worst achievable selector, SBS that of the best fixed heuristic, and Budget the error rate at which the selector matches the SBS, computed per instance and reported as a median with a bootstrap interval. $n = 100$, $a = 0.25$, 40 instances per family.}
+\caption{Loss with respect to the perfect selector, as a percentage of $V^{*}$, by error rate and instance family. Rates are percentages. Dec.\ is the mean number of decisions per construction and Err.\% the percentage of oracle-path decisions at which at least one heuristic is suboptimal, averaged as a per-instance quotient; $r$ is defined over the decisions of the realized trajectory at which an error is possible. $N$ is the number of errors committed along the trajectories realized at $r{=}10$ and $L/N$ the loss per error, as defined in Section~\ref{sec:ErrorModel}; $L/N$ is taken as a quotient of aggregates, so that the product of the two columns reproduces the loss within each row up to rounding. Worst is the loss of the worst achievable selector, SBS that of the best fixed heuristic, and Budget the error rate at which the selector matches the SBS, computed per instance and reported as a median with a bootstrap interval. Because it is a median over instances, it need not agree with the mean losses in the same row. $n = 100$, $a = 0.25$, 40 instances per family.}
 \label{tab:tolerance}
 \small
 \begin{tabular}{lrrrrrrrrrrr}
@@ -23,7 +23,7 @@ Circle & 49.5 & 100.0 & 2.29 & 9.50 & [9.05, 9.95] & 4.43 & 2.146 & 37.31 & 48.8
 
 \begin{table}[t]
 \centering
-\caption{Loss of each fixed heuristic with respect to the perfect selector, as a percentage of $V^{*}$. Best names the heuristic with the smallest mean loss in the family; SBS is that loss, and VBS is the mean loss obtained by selecting the best heuristic separately for each instance ($n = 100$, $a = 0.25$, 40 instances per family).}
+\caption{Loss of each fixed heuristic with respect to the perfect selector, as a percentage of $V^{*}$. Best names the heuristic with the smallest mean loss in the family, or all of them when several tie; SBS is that loss, and VBS is the mean loss obtained by selecting the best heuristic separately for each instance ($n = 100$, $a = 0.25$, 40 instances per family).}
 \label{tab:context}
 \small
 \begin{tabular}{lrrrrlrr}
@@ -32,12 +32,12 @@ Family & MaxP & MinW & MaxPW & Def & Best & SBS & VBS \\
 \midrule
 Subset sum & 0.03 & 1.77 & 0.10 & 0.10 & MaxP & 0.03 & 0.03 \\
 Profit ceiling & 0.42 & 1.86 & 0.22 & 0.38 & MaxPW & 0.22 & 0.16 \\
-Inv.\ str.\ corr. & 0.01 & 24.25 & 0.01 & 8.60 & MaxP & 0.01 & 0.01 \\
+Inv.\ str.\ corr. & 0.01 & 24.25 & 0.01 & 8.60 & MaxP, MaxPW & 0.01 & 0.01 \\
 Weakly corr. & 10.64 & 14.16 & 0.16 & 13.19 & MaxPW & 0.16 & 0.16 \\
 Almost str.\ corr. & 20.09 & 1.24 & 1.21 & 12.44 & MaxPW & 1.21 & 1.21 \\
-Strongly corr. & 20.07 & 1.22 & 1.22 & 12.43 & MinW & 1.22 & 1.22 \\
+Strongly corr. & 20.07 & 1.22 & 1.22 & 12.43 & MinW, MaxPW & 1.22 & 1.22 \\
 Uncorrelated & 18.96 & 13.17 & 0.12 & 50.77 & MaxPW & 0.12 & 0.12 \\
-Circle & 48.71 & 0.47 & 0.47 & 29.54 & MinW & 0.47 & 0.47 \\
+Circle & 48.71 & 0.47 & 0.47 & 29.54 & MinW, MaxPW & 0.47 & 0.47 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -104,12 +104,12 @@ $\lambda$ & IQR/med & $V^{*}$ & $r{=}2\%$ & $r{=}10\%$ & $r{=}50\%$ & Worst & $c
 
 \begin{table}[t]
 \centering
-\caption{Instance descriptors against the loss at a fixed error rate. $\bar\tau$ is the mean Kendall correlation over the six pairs of orderings the portfolio induces, rounded to three decimals; IQR/med is the interquartile range of the density $p_{i}/w_{i}$ divided by its median. The last column indicates whether the profit is a deterministic function of the weight. Loss is a percentage of $V^{*}$ ($n = 100$, $a = 0.25$, 40 instances per family).}
+\caption{Instance descriptors against the loss at a fixed error rate. $\bar\tau$ is the mean Kendall correlation over the six pairs of orderings the portfolio induces, rounded to three decimals; IQR/med is the interquartile range of the density $p_{i}/w_{i}$ divided by its median. The last column indicates whether the profit depends on the weight. Loss is a percentage of $V^{*}$ ($n = 100$, $a = 0.25$, 40 instances per family).}
 \label{tab:prediction}
 \small
 \begin{tabular}{lrrrc}
 \toprule
-Family & $\bar\tau$ & IQR/med & $r{=}10\%$ & $p = f(w)$ \\
+Family & $\bar\tau$ & IQR/med & $r{=}10\%$ & $p$ depends on $w$ \\
 \midrule
 Subset sum & $+0.001$ & 0.000 & 0.03 & yes \\
 Profit ceiling & $-0.147$ & 0.004 & 0.19 & yes \\

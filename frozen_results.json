@@ -6,7 +6,7 @@
   "matplotlib": "3.10.0",
   "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
   "smoke": false,
-  "date": "2026-12-17T02:27:21",
+  "date": "2026-12-18T05:55:39",
   "votes": "individual (rules are not deduplicated)",
   "rate_semantics": "errors, not randomisations"
  },
